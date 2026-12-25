@@ -1,0 +1,133 @@
+/* Colors */
+
+@define-color bg     #080808;
+@define-color fg     #a6a6a6;
+@define-color dim    #686868;
+@define-color bright #c4c4c4;
+
+
+/* General style */
+
+* {
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    transition: none;
+
+    font-family: "Iosevka Term Nerd Font";
+    font-size: 13px;
+    font-weight: normal;
+    color: @fg;
+}
+
+window#waybar {
+    background: @bg;
+}
+
+tooltip {
+    background: @bg;
+    border: 1px solid @dim;
+}
+
+tooltip label {
+    padding: 2px 8px;
+}
+
+
+/* Spacing */
+
+#workspaces button,
+#clock,
+#cpu,
+#memory,
+#network,
+#bluetooth,
+#backlight,
+#pulseaudio,
+#custom-battery,
+#battery,
+#custom-tray-toggle,
+#tray {
+    padding: 0 8px;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+}
+
+/* Space between groups */
+
+#stats,
+#system {
+    margin-right: 8px;
+}
+
+
+/* Workspaces */
+
+#workspaces button {
+    color: @fg;
+}
+
+#workspaces button.empty {
+    color: @dim;
+}
+
+#workspaces button:hover {
+    color: @bright;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+    color: @bright;
+    border-bottom-color: @bright;
+}
+
+#workspaces button.urgent {
+    color: @bright;
+    border-bottom-color: @dim;
+}
+
+
+/* Clock */
+
+#clock {
+    color: @bright;
+}
+
+
+/* System tray */
+
+#custom-tray-toggle {
+    color: @dim;
+    font-size: 20px;
+}
+
+#custom-tray-toggle:hover {
+    color: @bright;
+}
+
+
+/* Off or disconnected */
+
+#pulseaudio.muted,
+#network.disconnected,
+#bluetooth.off,
+#bluetooth.disabled,
+#bluetooth.no-controller {
+    color: @dim;
+}
+
+
+/* Warnings */
+
+#cpu.critical,
+#memory.critical,
+#battery.critical,
+#battery.warning,
+#custom-battery.critical,
+#custom-battery.warning {
+    color: @bright;
+    border-bottom-color: @bright;
+}

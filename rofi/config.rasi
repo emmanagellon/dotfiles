@@ -1,0 +1,113 @@
+* {
+    font: "Iosevka Term Nerd Font 13";
+
+    background-color: transparent;
+    text-color: #a6a6a6;
+
+    main-bg: #080808;
+    selected-bg: #c4c4c4;
+    selected-fg: #080808;
+    muted-fg: #686868;
+
+    spacing: 0px;
+    border: 0px;
+    border-radius: 0px;
+    separator-style: "none";
+}
+
+configuration {
+    modi: "drun";
+    show-icons: false;
+    display-drun: ">";
+}
+
+window {
+    width: 400px;
+    border: 1px;
+    border-color: #686868;
+    border-radius: 0px;
+    background-color: @main-bg;
+    padding: 8px;
+}
+
+mainbox {
+    background-color: transparent;
+    spacing: 0px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: transparent;
+    border: 0px;
+    padding: 5px 8px 8px 8px;
+    spacing: 8px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @muted-fg;
+    background-color: transparent;
+}
+
+entry {
+    placeholder: "";
+    placeholder-color: transparent;
+    text-color: #c4c4c4;
+    cursor: #c4c4c4;
+    background-color: transparent;
+}
+
+listview {
+    columns: 1;
+    lines: 7;
+    fixed-height: true;
+    fixed-columns: true;
+    cycle: false;
+    scrollbar: false;
+    spacing: 2px;
+    border: 0px;
+    background-color: transparent;
+}
+
+element {
+    padding: 6px 8px;
+    spacing: 9px;
+    border: 0px;
+    border-radius: 0px;
+    background-color: transparent;
+    text-color: @text-color;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @text-color;
+}
+
+element alternate.normal {
+    background-color: transparent;
+    text-color: @text-color;
+}
+
+element selected.normal,
+element selected.active {
+    background-color: @selected-bg;
+    text-color: @selected-fg;
+    border: 0px;
+}
+
+element-icon {
+    size: 17px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+message {
+    padding: 6px 8px;
+    background-color: transparent;
+    text-color: @muted-fg;
+}

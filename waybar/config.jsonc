@@ -1,0 +1,151 @@
+{
+    // BAR SETTINGS
+
+    "position": "top",
+    "layer": "top",
+    "height": 30,
+    "spacing": 0,
+    "reload_style_on_change": true,
+
+    // LAYOUT
+
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": [
+        "group/stats",
+        "group/system",
+        "group/systray"
+    ],
+
+    // GROUPS
+
+    "group/stats": {
+        "orientation": "horizontal",
+        "modules": ["cpu", "memory", "network"]
+    },
+
+    "group/system": {
+        "orientation": "horizontal",
+        "modules": ["bluetooth", "backlight", "pulseaudio", "custom/battery"]
+    },
+
+    "group/systray": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 200,
+            "click-to-reveal": true,
+            "transition-left-to-right": false
+        },
+        "modules": ["custom/tray-toggle", "tray"]
+    },
+
+    // MODULE SETTINGS
+
+    // Workspaces
+
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "tooltip": false,
+        "sort-by-number": true,
+        "persistent-workspaces": {"*": 8}
+    },
+
+    // Clock
+
+    "clock": {
+        "format": "{:%a %b %d  ·  %I:%M %p}",
+        "tooltip": true,
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "months": "<span color='#c4c4c4'><b>{}</b></span>",
+                "weekdays": "<span color='#686868'>{}</span>",
+                "days": "<span color='#a6a6a6'>{}</span>",
+                "today": "<span color='#080808' bgcolor='#c4c4c4'><b>{}</b></span>"
+            }
+        }
+    },
+
+    // CPU, memory, and network
+
+    "cpu": {
+        "format": "<span color='#686868'>cpu</span> {usage:>2}%",
+        "interval": 2,
+        "states": {"critical": 90},
+        "tooltip": false,
+        "on-click": "kitty --class waybar-htop --title htop -e htop"
+    },
+
+    "memory": {
+        "format": "<span color='#686868'>mem</span> {percentage:>2}%",
+        "interval": 2,
+        "states": {"critical": 80},
+        "tooltip": false,
+        "on-click": "kitty --class waybar-btop --title btop -e btop"
+    },
+
+    "network": {
+        "format-wifi": "<span color='#686868'>net ↓</span>{bandwidthDownBits} <span color='#686868'>↑</span>{bandwidthUpBits}",
+        "format-ethernet": "<span color='#686868'>net ↓</span>{bandwidthDownBits} <span color='#686868'>↑</span>{bandwidthUpBits}",
+        "format-disconnected": "<span color='#686868'>net</span> off",
+        "interval": 2,
+        "tooltip": false,
+        "on-click": "kitty --class waybar-impala --title impala -e impala"
+    },
+
+    // Bluetooth, brightness, and volume
+
+    "bluetooth": {
+        "format": "<span color='#686868'>bt</span> {status}",
+        "format-on": "<span color='#686868'>bt</span> on",
+        "format-off": "<span color='#686868'>bt</span> off",
+        "format-disabled": "<span color='#686868'>bt</span> off",
+        "format-no-controller": "<span color='#686868'>bt</span> n/a",
+        "tooltip": false,
+        "on-click": "kitty --class waybar-bluetui --title bluetui -e bluetui"
+    },
+
+    "backlight": {
+        "format": "<span color='#686868'>bri</span> {percent:>2}%",
+        "device": "intel_backlight",
+        "scroll-step": 5,
+        "tooltip": false
+    },
+
+    "pulseaudio": {
+        "format": "<span color='#686868'>vol</span> {volume:>2}%",
+        "format-muted": "<span color='#686868'>vol</span> mute",
+        "scroll-step": 5,
+        "max-volume": 150,
+        "tooltip": false,
+        "on-click": "pavucontrol"
+    },
+
+    // Battery
+
+    "custom/battery": {
+        "exec": "~/.config/waybar/scripts/battery-tooltip.sh",
+        "return-type": "json",
+        "format": "{}",
+        "interval": 5,
+        "tooltip": true,
+        "escape": false,
+        "exec-on-event": false,
+        "on-click": "~/.config/hypr/scripts/power-mode-toggle.sh"
+    },
+
+    // System tray
+
+    "custom/tray-toggle": {
+        "format": "‹",
+        "tooltip": false
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8,
+        "tooltip": false
+    }
+}
