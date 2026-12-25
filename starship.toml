@@ -1,0 +1,34 @@
+
+add_newline = false
+
+format = "$username$directory$git_branch$character"
+right_format = ""
+
+[username]
+show_always = true
+style_user = "#a6a6a6"
+style_root = "#a6a6a6"
+format = "[$user]($style) "
+
+[directory]
+style = "#686868"
+format = "[$path]($style) "
+truncation_length = 1
+truncate_to_repo = false
+read_only = ""
+
+[git_branch]
+symbol = ""
+style = "#4a4a4a"
+format = "[$branch]($style) "
+
+[git_status]
+disabled = true
+
+[character]
+success_symbol = "[λ](#c4c4c4)"
+error_symbol = "[λ](#c4c4c4)"
+vimcmd_symbol = "[λ](#c4c4c4)"
+
+[cmd_duration]
+disabled = true
